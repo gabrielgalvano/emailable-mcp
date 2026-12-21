@@ -6,7 +6,7 @@
 
 ## English
 
-Lets Claude check whether an email address is real before you send outreach, using the team's Emailable account.
+Lets Claude (and, for testing, ChatGPT or Grok) check whether an email address is real before you send outreach, using the team's Emailable account.
 
 ### Before you start
 
@@ -62,6 +62,43 @@ Results:
 | Claude doesn't use the tool | Check the extension is on, then start a **new** chat |
 | Install fails or the extension won't start | Install Node.js (LTS) from [nodejs.org](https://nodejs.org), restart Claude Desktop, and try again |
 
+### Test with ChatGPT or Grok (temporary)
+
+ChatGPT and Grok can only connect to a server on the internet. For a test, you can run the server on your own computer and open a temporary public address with Cloudflare's free quick tunnel (no Cloudflare account needed). It stops working when you close it.
+
+You need: [Node.js](https://nodejs.org) (LTS) and `cloudflared`:
+- Mac: `brew install cloudflared`
+- Windows: `winget install --id Cloudflare.cloudflared`
+
+1. **Download this repo**: green **Code** button > **Download ZIP**, then unzip it.
+2. **Open a terminal in that folder** and install:
+   ```bash
+   npm install
+   ```
+3. **Start the server** with your API key.
+   Mac:
+   ```bash
+   EMAILABLE_API_KEY=your_key node server/http.js
+   ```
+   Windows (PowerShell):
+   ```powershell
+   $env:EMAILABLE_API_KEY="your_key"; node server/http.js
+   ```
+   It prints a line like `/mcp/AbC123...`. That's your secret path.
+4. **Open a second terminal** and start the tunnel:
+   ```bash
+   cloudflared tunnel --url http://localhost:3000
+   ```
+   It prints an address like `https://random-words.trycloudflare.com`.
+5. **Your server URL** is the tunnel address + the secret path, for example
+   `https://random-words.trycloudflare.com/mcp/AbC123...`
+6. **Add it to the app:**
+   - **ChatGPT** (web): in settings, open **Apps / Connectors**, turn on **Developer mode** if asked, then add a custom MCP server. Paste the URL and choose **No authentication**.
+   - **Grok**: go to [grok.com/connectors](https://grok.com/connectors) > **New Connector** > **Custom**, and paste the URL.
+7. **Test**: ask "How many Emailable credits do we have left?"
+
+**Keep the URL private.** Anyone with it can use your credits until you stop the server (Ctrl+C in both terminals). Each run makes a new secret, so old URLs stop working. Menu names in ChatGPT and Grok change often and depend on your plan; if you can't find custom connectors, your plan or company admin may not allow them.
+
 ### For Claude Code users
 
 ```bash
@@ -72,7 +109,7 @@ claude mcp add emailable -e EMAILABLE_API_KEY=your_key -- node /path/to/emailabl
 
 ## 日本語
 
-チームの Emailable アカウントを使って、メール送信前にアドレスが実在するかを Claude で確認できるツールです。
+チームの Emailable アカウントを使って、メール送信前にアドレスが実在するかを Claude（テスト用に ChatGPT・Grok も）で確認できるツールです。
 
 ### 事前に必要なもの
 
@@ -125,6 +162,43 @@ claude mcp add emailable -e EMAILABLE_API_KEY=your_key -- node /path/to/emailabl
 | 「Not enough Emailable credits」と表示される | アカウント管理者に連絡してください |
 | Claude がツールを使わない | 拡張機能が有効か確認し、**新しい**チャットを開始してください |
 | インストールに失敗する／拡張機能が起動しない | [nodejs.org](https://nodejs.org) から Node.js（LTS 版）をインストールし、Claude Desktop を再起動してから再度お試しください |
+
+### ChatGPT・Grok でのテスト（一時的）
+
+ChatGPT と Grok は、インターネット上のサーバーにしか接続できません。テストの場合は、自分のパソコンでサーバーを起動し、Cloudflare の無料「クイックトンネル」で一時的な公開アドレスを作れます（Cloudflare アカウント不要）。終了すると使えなくなります。
+
+必要なもの：[Node.js](https://nodejs.org)（LTS 版）と `cloudflared`
+- Mac：`brew install cloudflared`
+- Windows：`winget install --id Cloudflare.cloudflared`
+
+1. **このリポジトリをダウンロード**：緑の **Code** ボタン > **Download ZIP** をクリックし、解凍します。
+2. **そのフォルダでターミナルを開き**、インストールします：
+   ```bash
+   npm install
+   ```
+3. **API キーを指定してサーバーを起動**します。
+   Mac：
+   ```bash
+   EMAILABLE_API_KEY=your_key node server/http.js
+   ```
+   Windows（PowerShell）：
+   ```powershell
+   $env:EMAILABLE_API_KEY="your_key"; node server/http.js
+   ```
+   `/mcp/AbC123...` のような行が表示されます。これがシークレットパスです。
+4. **2 つ目のターミナルを開き**、トンネルを起動します：
+   ```bash
+   cloudflared tunnel --url http://localhost:3000
+   ```
+   `https://random-words.trycloudflare.com` のようなアドレスが表示されます。
+5. **サーバー URL** は「トンネルのアドレス ＋ シークレットパス」です。例：
+   `https://random-words.trycloudflare.com/mcp/AbC123...`
+6. **アプリに追加**：
+   - **ChatGPT**（Web版）：設定の **アプリ／コネクタ（Apps / Connectors）** を開き、必要に応じて **開発者モード（Developer mode）** をオンにして、カスタム MCP サーバーを追加します。URL を貼り付け、認証は **なし（No authentication）** を選びます。
+   - **Grok**：[grok.com/connectors](https://grok.com/connectors) > **New Connector** > **Custom** を開き、URL を貼り付けます。
+7. **テスト**：「Emailable のクレジットはあと何件残っていますか？」と聞いてください。
+
+**URL は絶対に共有しないでください。** サーバーを停止する（両方のターミナルで Ctrl+C）まで、URL を知っている人は誰でもクレジットを使えます。起動するたびに新しいシークレットが作られるため、古い URL は使えなくなります。ChatGPT や Grok のメニュー名は頻繁に変わり、プランによっても異なります。カスタムコネクタが見つからない場合は、プランまたは社内の管理者設定で許可されていない可能性があります。
 
 ### Claude Code をお使いの方
 
