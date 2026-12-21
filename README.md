@@ -4,7 +4,7 @@ Lets Claude check whether an email address is real before you send outreach.
 
 ## Install (Claude Desktop, Mac or Windows)
 
-1. Download `emailable.mcpb` from the [latest release](https://github.com/gabrielgalvano/emailable-mcp/releases/latest).
+1. Download `emailable.mcpb` from [`dist/emailable.mcpb`](https://github.com/gabrielgalvano/emailable-mcp/raw/main/dist/emailable.mcpb) (click **Download raw file**).
 2. Double-click it, or in Claude Desktop go to **Settings > Extensions** and drag the file in.
 3. Click **Install** and paste the Emailable API key when asked. It's saved in your computer's keychain, not in a file.
 4. Make sure the extension is turned on, then start a new chat.

@@ -2,3 +2,4 @@ README.md
 *.mcpb
 .git/
 .gitignore
+dist/
