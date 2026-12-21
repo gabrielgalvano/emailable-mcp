@@ -64,11 +64,11 @@ Results:
 
 ### Test with ChatGPT or Grok (temporary)
 
-ChatGPT and Grok can only connect to a server on the internet. For a test, you can run the server on your own computer and open a temporary public address with Cloudflare's free quick tunnel (no Cloudflare account needed). It stops working when you close it.
+ChatGPT and Grok can only connect to a server on the internet. For a test, you can run the server on your own computer and open a temporary public address with [ngrok](https://ngrok.com) (free account). It stops working when you close it.
 
-You need: [Node.js](https://nodejs.org) (LTS) and `cloudflared`:
-- Mac: `brew install cloudflared`
-- Windows: `winget install --id Cloudflare.cloudflared`
+You need: [Node.js](https://nodejs.org) (LTS) and ngrok:
+- Sign up for free at [ngrok.com](https://ngrok.com) and install it from [ngrok.com/download](https://ngrok.com/download) (Mac: `brew install ngrok`)
+- Connect it to your account once, with the token shown in the ngrok dashboard: `ngrok config add-authtoken your_token`
 
 1. **Download this repo**: green **Code** button > **Download ZIP**, then unzip it.
 2. **Open a terminal in that folder** and install:
@@ -87,11 +87,11 @@ You need: [Node.js](https://nodejs.org) (LTS) and `cloudflared`:
    It prints a line like `/mcp/AbC123...`. That's your secret path.
 4. **Open a second terminal** and start the tunnel:
    ```bash
-   cloudflared tunnel --url http://localhost:3000
+   ngrok http 3000
    ```
-   It prints an address like `https://random-words.trycloudflare.com`.
+   Next to **Forwarding** it shows an address like `https://random-words.ngrok-free.app`.
 5. **Your server URL** is the tunnel address + the secret path, for example
-   `https://random-words.trycloudflare.com/mcp/AbC123...`
+   `https://random-words.ngrok-free.app/mcp/AbC123...`
 6. **Add it to the app:**
    - **ChatGPT** (web): in settings, open **Apps / Connectors**, turn on **Developer mode** if asked, then add a custom MCP server. Paste the URL and choose **No authentication**.
    - **Grok**: go to [grok.com/connectors](https://grok.com/connectors) > **New Connector** > **Custom**, and paste the URL.
@@ -165,11 +165,11 @@ claude mcp add emailable -e EMAILABLE_API_KEY=your_key -- node /path/to/emailabl
 
 ### ChatGPT・Grok でのテスト（一時的）
 
-ChatGPT と Grok は、インターネット上のサーバーにしか接続できません。テストの場合は、自分のパソコンでサーバーを起動し、Cloudflare の無料「クイックトンネル」で一時的な公開アドレスを作れます（Cloudflare アカウント不要）。終了すると使えなくなります。
+ChatGPT と Grok は、インターネット上のサーバーにしか接続できません。テストの場合は、自分のパソコンでサーバーを起動し、[ngrok](https://ngrok.com)（無料アカウント）で一時的な公開アドレスを作れます。終了すると使えなくなります。
 
-必要なもの：[Node.js](https://nodejs.org)（LTS 版）と `cloudflared`
-- Mac：`brew install cloudflared`
-- Windows：`winget install --id Cloudflare.cloudflared`
+必要なもの：[Node.js](https://nodejs.org)（LTS 版）と ngrok
+- [ngrok.com](https://ngrok.com) で無料登録し、[ngrok.com/download](https://ngrok.com/download) からインストールします（Mac：`brew install ngrok`）
+- ngrok のダッシュボードに表示されるトークンで、最初に一度だけアカウントと連携します：`ngrok config add-authtoken your_token`
 
 1. **このリポジトリをダウンロード**：緑の **Code** ボタン > **Download ZIP** をクリックし、解凍します。
 2. **そのフォルダでターミナルを開き**、インストールします：
@@ -188,11 +188,11 @@ ChatGPT と Grok は、インターネット上のサーバーにしか接続で
    `/mcp/AbC123...` のような行が表示されます。これがシークレットパスです。
 4. **2 つ目のターミナルを開き**、トンネルを起動します：
    ```bash
-   cloudflared tunnel --url http://localhost:3000
+   ngrok http 3000
    ```
-   `https://random-words.trycloudflare.com` のようなアドレスが表示されます。
+   **Forwarding** の横に `https://random-words.ngrok-free.app` のようなアドレスが表示されます。
 5. **サーバー URL** は「トンネルのアドレス ＋ シークレットパス」です。例：
-   `https://random-words.trycloudflare.com/mcp/AbC123...`
+   `https://random-words.ngrok-free.app/mcp/AbC123...`
 6. **アプリに追加**：
    - **ChatGPT**（Web版）：設定の **アプリ／コネクタ（Apps / Connectors）** を開き、必要に応じて **開発者モード（Developer mode）** をオンにして、カスタム MCP サーバーを追加します。URL を貼り付け、認証は **なし（No authentication）** を選びます。
    - **Grok**：[grok.com/connectors](https://grok.com/connectors) > **New Connector** > **Custom** を開き、URL を貼り付けます。
