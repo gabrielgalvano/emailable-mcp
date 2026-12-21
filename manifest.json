@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "emailable",
+  "display_name": "Emailable",
+  "version": "1.0.0",
+  "description": "Verify email addresses with Emailable before you send outreach.",
+  "long_description": "Lets Claude check whether email addresses are deliverable using your team's Emailable account: single checks, batch checks, and remaining credits. Each verification uses 1 Emailable credit.",
+  "author": { "name": "gabrielgalvano" },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "EMAILABLE_API_KEY": "${user_config.api_key}",
+        "EMAILABLE_MAX_BATCH": "${user_config.max_batch}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "verify_email", "description": "Verify one email address" },
+    { "name": "verify_batch", "description": "Start verifying a list of addresses" },
+    { "name": "get_batch_results", "description": "Get the results of a batch" },
+    { "name": "get_account", "description": "Check remaining credits" }
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Emailable API key",
+      "description": "From Emailable: Settings > API. Stored in your OS keychain.",
+      "sensitive": true,
+      "required": true
+    },
+    "max_batch": {
+      "type": "number",
+      "title": "Max addresses per batch",
+      "description": "Safety cap so one request can't use too many credits.",
+      "default": 200,
+      "min": 1,
+      "max": 10000,
+      "required": false
+    }
+  },
+  "compatibility": { "platforms": ["darwin", "win32"], "runtimes": { "node": ">=18.0.0" } },
+  "license": "UNLICENSED"
+}
