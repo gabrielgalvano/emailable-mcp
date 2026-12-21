@@ -10,7 +10,7 @@ import { z } from "zod";
 const API_BASE = process.env.EMAILABLE_API_BASE || "https://api.emailable.com/v1";
 const API_KEY = process.env.EMAILABLE_API_KEY;
 // Safety cap so one call can't burn through the team's credits.
-const MAX_BATCH = Number(process.env.EMAILABLE_MAX_BATCH || 200);
+const MAX_BATCH = Number(process.env.EMAILABLE_MAX_BATCH || 50);
 
 async function call(method, path, params = {}) {
   if (!API_KEY) {

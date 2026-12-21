@@ -20,7 +20,7 @@ Ask Claude things like:
 ## Things to know
 
 - **Each address checked uses 1 credit** from the shared account. Credits on `get_account` are free.
-- A batch is capped at 200 addresses by default. You can change this in the extension's settings.
+- A batch is capped at 50 addresses by default. You can change this in the extension's settings.
 - `risky` / `accept_all` results mean the company's server accepts every address, so it can't be confirmed. Send with care.
 - Don't share the API key in chat or Slack. If it leaks, ask the account owner to rotate it.
 
